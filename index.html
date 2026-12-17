@@ -885,4 +885,192 @@
         'link-sentiment-github': PORTFOLIO_CONFIG.SENTIMENT_GITHUB_URL,
         'link-quna-github': PORTFOLIO_CONFIG.QUNA_GITHUB_URL,
       };
-// ... existing code ... -->
+
+      Object.entries(linkMap).forEach(([id, url]) => {
+        const el = document.getElementById(id);
+        if (el && url) el.href = url;
+      });
+
+      // -------------------------------------------------------------------
+      // 2. Mobile Navigation Toggle
+      // -------------------------------------------------------------------
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+        mobileNavLinks.forEach((link) => {
+          link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+      }
+
+      // -------------------------------------------------------------------
+      // 3. Scroll Reveal Animations
+      // -------------------------------------------------------------------
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08 }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('visible'));
+      }
+
+      // -------------------------------------------------------------------
+      // 4. Toast Notification Helper
+      // -------------------------------------------------------------------
+      const toastEl = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      let toastTimer = null;
+
+      function showToast(message) {
+        if (!toastEl || !toastMsg) return;
+        toastMsg.textContent = message;
+        toastEl.classList.remove('translate-y-4', 'opacity-0', 'pointer-events-none');
+        toastEl.classList.add('translate-y-0', 'opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('translate-y-4', 'opacity-0', 'pointer-events-none');
+          toastEl.classList.remove('translate-y-0', 'opacity-100');
+        }, 2500);
+      }
+
+      // -------------------------------------------------------------------
+      // 5. Copy Email to Clipboard (iFrame-safe)
+      // -------------------------------------------------------------------
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', () => {
+          try {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = PORTFOLIO_CONFIG.EMAIL;
+            tempInput.setAttribute('readonly', '');
+            tempInput.style.position = 'absolute';
+            tempInput.style.left = '-9999px';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Copied: ' + PORTFOLIO_CONFIG.EMAIL);
+          } catch (err) {
+            showToast('Email: ' + PORTFOLIO_CONFIG.EMAIL);
+          }
+        });
+      }
+
+      // -------------------------------------------------------------------
+      // 6. Password-Protected "Unfiltered Story" Mode
+      // -------------------------------------------------------------------
+      const storyToggleBtn = document.getElementById('story-toggle-btn');
+      const storyToggleIcon = document.getElementById('story-toggle-icon');
+      const storyToggleLabel = document.getElementById('story-toggle-label');
+      const storyDrawers = document.querySelectorAll('.story-drawer');
+
+      const passcodeModal = document.getElementById('passcode-modal');
+      const modalCard = document.getElementById('modal-card');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+      const cancelModalBtn = document.getElementById('cancel-modal-btn');
+      const passcodeForm = document.getElementById('passcode-form');
+      const passcodeInput = document.getElementById('passcode-input');
+      const passcodeError = document.getElementById('passcode-error');
+
+      let isStoryUnlocked = false;
+
+      function openModal() {
+        if (!passcodeModal || !passcodeInput || !passcodeError) return;
+        passcodeModal.classList.remove('hidden');
+        passcodeModal.classList.add('flex');
+        passcodeInput.value = '';
+        passcodeError.classList.add('hidden');
+        setTimeout(() => passcodeInput.focus(), 60);
+      }
+
+      function closeModal() {
+        if (!passcodeModal) return;
+        passcodeModal.classList.add('hidden');
+        passcodeModal.classList.remove('flex');
+      }
+
+      function setStoryState(unlocked) {
+        isStoryUnlocked = unlocked;
+        storyDrawers.forEach((drawer) => {
+          drawer.classList.toggle('open', unlocked);
+        });
+
+        if (!storyToggleIcon || !storyToggleLabel || !storyToggleBtn) return;
+
+        if (unlocked) {
+          storyToggleIcon.textContent = '🔓';
+          storyToggleLabel.textContent = 'Lock Story';
+          storyToggleBtn.classList.add('border-amber-500/40', 'text-amber-300');
+          storyToggleBtn.classList.remove('border-cardBorder', 'text-slate-300');
+        } else {
+          storyToggleIcon.textContent = '🔒';
+          storyToggleLabel.textContent = 'Unlock Unfiltered Story';
+          storyToggleBtn.classList.remove('border-amber-500/40', 'text-amber-300');
+          storyToggleBtn.classList.add('border-cardBorder', 'text-slate-300');
+        }
+      }
+
+      if (storyToggleBtn) {
+        storyToggleBtn.addEventListener('click', () => {
+          if (isStoryUnlocked) {
+            setStoryState(false);
+            showToast('Unfiltered story locked');
+          } else {
+            openModal();
+          }
+        });
+      }
+
+      if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+      if (cancelModalBtn) cancelModalBtn.addEventListener('click', closeModal);
+
+      if (passcodeModal) {
+        passcodeModal.addEventListener('click', (e) => {
+          if (e.target === passcodeModal) closeModal();
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && passcodeModal && !passcodeModal.classList.contains('hidden')) {
+          closeModal();
+        }
+      });
+
+      if (passcodeForm) {
+        passcodeForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const entered = passcodeInput ? passcodeInput.value.trim() : '';
+
+          if (entered === PORTFOLIO_CONFIG.STORY_PASSCODE) {
+            closeModal();
+            setStoryState(true);
+            showToast('Unfiltered story unlocked');
+          } else {
+            if (passcodeError) passcodeError.classList.remove('hidden');
+            if (modalCard) {
+              modalCard.classList.remove('animate-shake');
+              void modalCard.offsetWidth;
+              modalCard.classList.add('animate-shake');
+            }
+            if (passcodeInput) passcodeInput.select();
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
