@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siddhi Tiwari — AI/ML Engineer &amp; Software Developer</title>
+  <meta name="description" content="Portfolio of Siddhi Tiwari — AI/ML Engineer & Software Developer, MCA (AI & IoT) at NIT Patna. Open to AI/ML, Data Science & Software Roles." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            slateBg: '#0b0f19',
+            cardBg: 'rgba(17, 24, 39, 0.8)',
+            cardBorder: '#1f2937',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #0b0f19;
+      --bg-card: rgba(17, 24, 39, 0.8);
+      --border-card: #1f2937;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: #e2e8f0;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Ambient electric indigo / cyan radial top glow */
+    .ambient-glow {
+      position: fixed;
+      top: -160px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 960px;
+      height: 520px;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(99, 102, 241, 0.14) 0%,
+        rgba(34, 211, 238, 0.07) 42%,
+        rgba(11, 15, 25, 0) 75%
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Subtle dot grid texture */
+    .bg-grid {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Glassmorphic Sticky Navbar */
+    .glass-nav {
+      background: rgba(11, 15, 25, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(31, 41, 55, 0.9);
+    }
+
+    /* Glassmorphic Developer Card */
+    .dev-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-card);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .dev-card:hover {
+      border-color: rgba(99, 102, 241, 0.5);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px -14px rgba(99, 102, 241, 0.18);
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Smooth accordion for Unfiltered Story drawers */
+    .story-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-top: 0;
+      transition: grid-template-rows 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.32s ease, margin-top 0.32s ease;
+    }
+    .story-drawer.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 0.875rem;
+    }
+    .story-drawer > div {
+      overflow: hidden;
+    }
+
+    /* Shake animation for invalid passcode */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0f19;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1f2937;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #374151;
+    }
+  </style>
+</head>
+<body class="bg-slateBg text-slate-200 antialiased selection:bg-indigo-500/30 selection:text-indigo-200 relative bg-grid">
+
+  <!-- Ambient Top Glow -->
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       1. STICKY TOP NAVIGATION BAR
+  ===================================================================== -->
+  <header class="sticky top-0 z-40 glass-nav">
+    <nav class="max-w-5xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Monospace Brand Wordmark -->
+      <a href="#top" class="font-mono font-semibold text-base sm:text-lg tracking-tight text-white flex items-center gap-1.5 group">
+        <span class="text-indigo-400 group-hover:text-cyan-400 transition-colors">&gt;_</span>
+        <span>siddhi.dev</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-400">
+        <a href="#projects" class="hover:text-white transition-colors">Projects</a>
+        <a href="#achievements" class="hover:text-white transition-colors">Achievements</a>
+        <a href="#skills" class="hover:text-white transition-colors">Skills</a>
+        <a href="#education" class="hover:text-white transition-colors">Education</a>
+        <a href="#journey" class="hover:text-white transition-colors">Journey</a>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle Navigation" class="md:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/80 border border-transparent hover:border-slate-700 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-slateBg/95 px-5 py-4 space-y-2">
+      <a href="#projects" class="mobile-nav-link block py-2 text-sm text-slate-300 hover:text-cyan-400">Projects</a>
+      <a href="#achievements" class="mobile-nav-link block py-2 text-sm text-slate-300 hover:text-cyan-400">Achievements</a>
+      <a href="#skills" class="mobile-nav-link block py-2 text-sm text-slate-300 hover:text-cyan-400">Skills</a>
+      <a href="#education" class="mobile-nav-link block py-2 text-sm text-slate-300 hover:text-cyan-400">Education</a>
+      <a href="#journey" class="mobile-nav-link block py-2 text-sm text-slate-300 hover:text-cyan-400">Journey</a>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10 max-w-5xl mx-auto px-5 sm:px-6">
+
+    <!-- ===================================================================
+         2. HERO SECTION
+    =================================================================== -->
+    <section class="pt-16 pb-14 sm:pt-24 sm:pb-20">
+      <div class="max-w-3xl">
+        <!-- Availability Pill Badge -->
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-emerald-500/30 text-xs font-mono text-emerald-300 mb-6 shadow-sm shadow-emerald-500/10">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+          </span>
+          <span>Open to AI/ML, Data Science &amp; Software Roles</span>
+        </div>
+
+        <!-- Name -->
+        <h1 class="font-extrabold text-4xl sm:text-5xl md:text-6xl tracking-tight text-white leading-[1.08]">
+          Siddhi Tiwari
+        </h1>
+
+        <!-- Role Subtitle -->
+        <p class="mt-3 text-lg sm:text-xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-cyan-300 to-slate-200">
+          AI/ML Engineer &bull; Software Developer
+        </p>
+
+        <!-- Concise Bio -->
+        <p class="mt-5 text-base text-slate-400 leading-relaxed max-w-2xl">
+          MCA (AI &amp; IoT) candidate at NIT Patna (NIMCET 2024, AIR 678) building deep learning pipelines for computer vision and NLP, full-stack web applications, and production-ready ML APIs.
+        </p>
+
+        <!-- Action & Profile Links Bar -->
+        <div class="mt-8 flex flex-wrap items-center gap-2.5">
+          <!-- LinkedIn -->
+          <a id="link-linkedin" href="https://www.linkedin.com/in/siddhi-tiwari-22485340a" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-cardBorder text-xs sm:text-sm font-medium text-slate-200 hover:text-white hover:border-cyan-400/50 hover:bg-slate-800/80 transition-all">
+            <svg class="w-4 h-4 text-cyan-400" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+
+          <!-- GitHub -->
+          <a id="link-github" href="https://github.com/siddhitiwari0802" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-cardBorder text-xs sm:text-sm font-medium text-slate-200 hover:text-white hover:border-indigo-400/50 hover:bg-slate-800/80 transition-all">
+            <svg class="w-4 h-4 text-slate-200" fill="currentColor" viewBox="0 0 24 24">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+            </svg>
+            <span>GitHub</span>
+          </a>
+
+          <!-- LeetCode -->
+          <a id="link-leetcode" href="https://leetcode.com/u/siddhi0802/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-cardBorder text-xs sm:text-sm font-medium text-slate-200 hover:text-white hover:border-amber-400/50 hover:bg-slate-800/80 transition-all">
+            <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.284-1.46-.474-1.653a1.028 1.028 0 0 0-.985.27l-2.396 2.392a3.314 3.314 0 0 1-4.677.043l-4.277-4.193a3.314 3.314 0 0 1-.043-4.677l3.854-4.126 5.406-5.788a1.374 1.374 0 0 0-.048-1.94A1.374 1.374 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/>
+            </svg>
+            <span>LeetCode</span>
+          </a>
+
+          <!-- Email Mailto + One-Click Copy -->
+          <div class="inline-flex items-center rounded-xl bg-indigo-500/10 border border-indigo-500/30 overflow-hidden">
+            <a id="link-email" href="mailto:siddhitiwari0802@gmail.com" class="inline-flex items-center gap-2 px-3.5 py-2.5 text-xs sm:text-sm font-medium text-indigo-200 hover:text-white hover:bg-indigo-500/20 transition-all">
+              <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+              </svg>
+              <span>Email</span>
+            </a>
+            <button id="copy-email-btn" type="button" title="Copy email address" class="px-3 py-2.5 border-l border-indigo-500/30 text-xs font-mono text-indigo-300 hover:text-white hover:bg-indigo-500/25 transition-all">
+              Copy
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. PROJECTS SECTION
+    =================================================================== -->
+    <section id="projects" class="py-14 sm:py-16 reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">Featured Work</span>
+          <h2 class="mt-2 font-bold text-2xl sm:text-3xl text-white">Projects</h2>
+        </div>
+        <p class="text-sm text-slate-400 max-w-md">
+          Computer vision OCR pipelines, deep learning NLP systems, and cloud-deployed full-stack platforms.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Project 1: Ancient Maithili Handwritten Character Recognition -->
+        <article class="dev-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-[11px] text-slate-400">Aug 2026 &ndash; Nov 2026</span>
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-slate-900 text-cyan-300 border border-cyan-500/25">
+                Computer Vision
+              </span>
+            </div>
+
+            <h3 class="font-bold text-xl text-white">Ancient Maithili Handwritten Character Recognition</h3>
+            <p class="mt-1.5 text-sm font-medium text-indigo-300 leading-snug">
+              Semi-supervised deep learning &amp; OCR pipeline for degraded historical Maithili manuscripts exported to ONNX for offline inference.
+            </p>
+
+            <p class="mt-3 text-sm text-slate-400 leading-relaxed">
+              Built an automated preprocessing and Shirorekha headline segmentation pipeline for ~8.8K manuscript images (144&times;144 crops). Pretrained a CNN autoencoder on 5,265 unlabelled crops (Huber loss 0.0021), created a balanced 45-class dataset via font-guided pseudo-labelling, and trained a PyTorch Channel + Spatial Attention + GRU classifier achieving 62.5% validation accuracy and 59.6% Top-1 / 87.4% Top-3 accuracy on 680 unseen real crops (~2% random baseline).
+            </p>
+          </div>
+
+          <div class="mt-6">
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">Python</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-cyan-300 border border-cyan-500/20">PyTorch</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">OpenCV</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-indigo-300 border border-indigo-500/20">ONNX</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">NumPy</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">Pandas</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">Scikit-learn</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">Matplotlib</span>
+            </div>
+
+            <div class="flex items-center gap-3 pt-4 border-t border-slate-800/90 text-xs font-mono">
+              <a id="link-maithili-github" href="https://github.com/siddhitiwari0802/Maithili_Ocr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-800 hover:border-indigo-500/40 hover:text-white transition-all">
+                <span>GitHub &#8599;</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: Tweet Sentiment Analysis -->
+        <article class="dev-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-[11px] text-slate-400">Feb 2026 &ndash; May 2026</span>
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-slate-900 text-indigo-300 border border-indigo-500/25">
+                NLP &amp; Deep Learning
+              </span>
+            </div>
+
+            <h3 class="font-bold text-xl text-white">Tweet Sentiment Analysis</h3>
+            <p class="mt-1.5 text-sm font-medium text-indigo-300 leading-snug">
+              Stacked Bidirectional LSTM 3-class sentiment classifier served via a real-time FastAPI inference API.
+            </p>
+
+            <p class="mt-3 text-sm text-slate-400 leading-relaxed">
+              Performed EDA and built a custom NLP preprocessing pipeline on a 27K-tweet dataset (emoji conversion, URL/hashtag/mention handling, repeated-character normalization, negation-preserving stopword removal). Trained a stacked Bi-LSTM in TensorFlow/Keras with stratified 80/10/10 split, class weights, early stopping, and LR scheduling&mdash;achieving 69% accuracy and 0.69 macro-F1 on 2,743 held-out tweets, served via a FastAPI /predict endpoint.
+            </p>
+          </div>
+
+          <div class="mt-6">
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">Python</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-indigo-300 border border-indigo-500/20">TensorFlow/Keras</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-cyan-300 border border-cyan-500/20">FastAPI</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">NLTK</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">Scikit-learn</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">Pandas</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">NumPy</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">Matplotlib</span>
+            </div>
+
+            <div class="flex items-center gap-3 pt-4 border-t border-slate-800/90 text-xs font-mono">
+              <a id="link-sentiment-github" href="https://github.com/siddhitiwari0802/Tweet_Sentiment_Analyser" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-800 hover:border-indigo-500/40 hover:text-white transition-all">
+                <span>GitHub &#8599;</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: QUNA — Question & Answer Platform -->
+        <article class="dev-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-[11px] text-slate-400">Sep 2025 &ndash; Nov 2025</span>
+              <span class="inline-flex items-center gap-1.5 font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                Deployed &bull; Full Stack
+              </span>
+            </div>
+
+            <h3 class="font-bold text-xl text-white">QUNA &mdash; Question &amp; Answer Platform</h3>
+            <p class="mt-1.5 text-sm font-medium text-indigo-300 leading-snug">
+              Full-stack community Q&amp;A web application with JWT authentication and a three-service cloud deployment.
+            </p>
+
+            <p class="mt-3 text-sm text-slate-400 leading-relaxed">
+              Built and deployed a responsive React.js Q&amp;A platform backed by FastAPI REST APIs and a relational MySQL schema linking users, questions, and answers. Implemented JWT authentication with bcrypt password hashing and protected routes, deployed across Vercel (frontend), Render (FastAPI backend), and Aiven (managed MySQL).
+            </p>
+          </div>
+
+          <div class="mt-6">
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">React.js</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-cyan-300 border border-cyan-500/20">FastAPI</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">Python</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">MySQL</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">JWT</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">bcrypt</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">JavaScript</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">REST APIs</span>
+            </div>
+
+            <div class="flex items-center gap-3 pt-4 border-t border-slate-800/90 text-xs font-mono">
+              <a id="link-quna-github" href="https://github.com/siddhitiwari0802/QUNA" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-800 hover:border-indigo-500/40 hover:text-white transition-all">
+                <span>GitHub &#8599;</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. ACHIEVEMENTS & CERTIFICATIONS SECTION
+    =================================================================== -->
+    <section id="achievements" class="py-14 sm:py-16 reveal">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-widest text-indigo-400">Recognition &amp; Milestones</span>
+        <h2 class="mt-2 font-bold text-2xl sm:text-3xl text-white">Achievements &amp; Certifications</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="dev-card rounded-2xl p-5">
+          <div class="font-mono text-xs text-cyan-400 mb-1.5">All India Rank 678</div>
+          <h3 class="font-bold text-base text-white">NIMCET 2024</h3>
+          <p class="mt-1 text-xs text-slate-400">Secured admission to MCA (AI &amp; IoT) at NIT Patna among thousands of candidates nationwide.</p>
+        </div>
+
+        <div class="dev-card rounded-2xl p-5">
+          <div class="font-mono text-xs text-indigo-400 mb-1.5">Elite Certification</div>
+          <h3 class="font-bold text-base text-white">NPTEL Intro to Large Language Models</h3>
+          <p class="mt-1 text-xs text-slate-400">Certified in LLM architectures, transformers, and modern alignment fundamentals.</p>
+        </div>
+
+        <div class="dev-card rounded-2xl p-5">
+          <div class="font-mono text-xs text-cyan-400 mb-1.5">Elite Certification</div>
+          <h3 class="font-bold text-base text-white">NPTEL Software Testing</h3>
+          <p class="mt-1 text-xs text-slate-400">Certified in systematic verification, validation, and automated testing principles.</p>
+        </div>
+
+        <div class="dev-card rounded-2xl p-5">
+          <div class="font-mono text-xs text-amber-400 mb-1.5">250+ Problems Solved</div>
+          <h3 class="font-bold text-base text-white">DSA Mastery</h3>
+          <p class="mt-1 text-xs text-slate-400">Consistent problem-solving in Data Structures &amp; Algorithms on LeetCode.</p>
+        </div>
+
+        <div class="dev-card rounded-2xl p-5">
+          <div class="font-mono text-xs text-emerald-400 mb-1.5">Annual Hackathon</div>
+          <h3 class="font-bold text-base text-white">HackSlash 2025</h3>
+          <p class="mt-1 text-xs text-slate-400">Participated in NIT Patna's flagship annual hackathon, building solutions under tight deadlines.</p>
+        </div>
+
+        <div class="dev-card rounded-2xl p-5">
+          <div class="font-mono text-xs text-indigo-400 mb-1.5">Campus Tech Community</div>
+          <h3 class="font-bold text-base text-white">Coding Club &mdash; NIT Patna</h3>
+          <p class="mt-1 text-xs text-slate-400">Active member collaborating on algorithmic problem-solving and engineering initiatives.</p>
+        </div>
+
+        <div class="dev-card rounded-2xl p-5 sm:col-span-2 lg:col-span-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <div class="font-mono text-xs text-indigo-400 mb-1">Competitions &amp; Challenges</div>
+              <h3 class="font-bold text-base text-white">National ML &amp; Tech Hackathons</h3>
+            </div>
+            <span class="self-start sm:self-auto font-mono text-xs px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+              Amazon ML Challenge &bull; HP Power Lab 3.0 &bull; SNH'26 Shortlisted
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. TECHNICAL SKILLS SECTION
+    =================================================================== -->
+    <section id="skills" class="py-14 sm:py-16 reveal">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">Tech Stack</span>
+        <h2 class="mt-2 font-bold text-2xl sm:text-3xl text-white">Technical Skills</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Programming -->
+        <div class="dev-card rounded-2xl p-5">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-indigo-400 mb-3">Programming</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">Python</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">SQL</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">Java</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">JavaScript</span>
+          </div>
+        </div>
+
+        <!-- Web Development & APIs -->
+        <div class="dev-card rounded-2xl p-5">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-cyan-400 mb-3">Web Development &amp; APIs</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">React.js</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">FastAPI</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">Streamlit</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">Spring Boot</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">REST APIs</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">HTML5</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">CSS3</span>
+          </div>
+        </div>
+
+        <!-- AI/ML & Data Analysis -->
+        <div class="dev-card rounded-2xl p-5 md:col-span-2">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-indigo-400 mb-3">AI/ML &amp; Data Analysis</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">PyTorch</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">TensorFlow/Keras</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">NLP</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">Computer Vision</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">OpenCV</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">CNN</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">LSTM</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">GRU</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">Scikit-learn</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">XGBoost</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">NLTK</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">Pandas</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">NumPy</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">Matplotlib</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">EDA</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">Feature Engineering</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">Model Evaluation</span>
+          </div>
+        </div>
+
+        <!-- Databases & Tools -->
+        <div class="dev-card rounded-2xl p-5">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-cyan-400 mb-3">Databases &amp; Tools</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">MySQL</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">Git</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">GitHub</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">ONNX</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">Google Colab</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">Vercel</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">Render</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">Aiven</span>
+          </div>
+        </div>
+
+        <!-- Core CS -->
+        <div class="dev-card rounded-2xl p-5">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-indigo-400 mb-3">Core CS</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">Data Structures &amp; Algorithms</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">OOP</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">DBMS</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">Operating Systems</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 border border-slate-800">Software Testing</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. EDUCATION SECTION
+    =================================================================== -->
+    <section id="education" class="py-14 sm:py-16 reveal">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">Academic Background</span>
+        <h2 class="mt-2 font-bold text-2xl sm:text-3xl text-white">Education</h2>
+      </div>
+
+      <div class="space-y-4">
+        <!-- NIT Patna -->
+        <div class="dev-card rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h3 class="font-bold text-lg text-white">National Institute of Technology, Patna</h3>
+            <p class="text-sm text-slate-300 mt-0.5">Master of Computer Applications (MCA), AI &amp; IoT</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 sm:text-right">
+            <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-slate-800">2024 &ndash; 2027</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">CGPA: 6.71</span>
+          </div>
+        </div>
+
+        <!-- DAVV Indore -->
+        <div class="dev-card rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h3 class="font-bold text-lg text-white">Devi Ahilya Vishwavidyalaya (DAVV), Indore</h3>
+            <p class="text-sm text-slate-300 mt-0.5">Bachelor of Computer Applications (BCA)</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 sm:text-right">
+            <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-slate-800">2021 &ndash; 2024</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-slate-900 text-slate-300 border border-slate-800">CGPA: 7.00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         7. INTERACTIVE JOURNEY TIMELINE (2021 – PRESENT)
+            Password-Protected "Unfiltered Story" Mode
+    =================================================================== -->
+    <section id="journey" class="py-14 sm:py-16 reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-indigo-400">Timeline &bull; 2021 &ndash; Present</span>
+          <h2 class="mt-2 font-bold text-2xl sm:text-3xl text-white">My Journey</h2>
+        </div>
+
+        <!-- Unlock / Lock Unfiltered Story Button -->
+        <button id="story-toggle-btn" type="button" class="self-start sm:self-auto inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900/90 border border-cardBorder text-xs font-mono text-slate-300 hover:text-white hover:border-indigo-400/50 transition-all">
+          <span id="story-toggle-icon" aria-hidden="true">🔒</span>
+          <span id="story-toggle-label">Unlock Unfiltered Story</span>
+        </button>
+      </div>
+
+      <!-- Vertical Timeline -->
+      <div class="relative pl-6 sm:pl-8 border-l border-slate-800 space-y-6">
+
+        <!-- 1. 2021 – 2022 -->
+        <div class="relative">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 h-3 w-3 rounded-full bg-slateBg border-2 border-indigo-400"></span>
+          <div class="dev-card rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center gap-2.5 mb-2">
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded-md bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">2021 &ndash; 2022</span>
+              <h3 class="font-bold text-lg text-white">BCA at DAVV, Indore</h3>
+            </div>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Enrolled in Bachelor of Computer Applications at Devi Ahilya Vishwavidyalaya, Indore, building a strong foundation in programming and computer science fundamentals.
+            </p>
+            <div class="story-drawer">
+              <div>
+                <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 border-l-2 border-l-amber-400">
+                  <div class="font-mono text-[11px] uppercase tracking-wider text-amber-400 mb-1">Behind the Scenes</div>
+                  <p class="text-sm text-slate-300 leading-relaxed">
+                    Settled into college life in Indore and quickly decided to aim higher&mdash;setting my sights on cracking NIMCET to pursue my MCA from a top NIT.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. 2022 – 2024 -->
+        <div class="relative">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 h-3 w-3 rounded-full bg-slateBg border-2 border-cyan-400"></span>
+          <div class="dev-card rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center gap-2.5 mb-2">
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded-md bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">2022 &ndash; 2024</span>
+              <h3 class="font-bold text-lg text-white">NIMCET Coaching at JMA (Indore) &amp; College</h3>
+            </div>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Attended NIMCET coaching at JMA (Indore) alongside my BCA coursework for two years, rigorously preparing mathematics, analytical reasoning, and computer awareness.
+            </p>
+            <div class="story-drawer">
+              <div>
+                <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 border-l-2 border-l-amber-400">
+                  <div class="font-mono text-[11px] uppercase tracking-wider text-amber-400 mb-1">Behind the Scenes</div>
+                  <p class="text-sm text-slate-300 leading-relaxed">
+                    Balancing regular college lectures and semester exams with two full years of NIMCET coaching at JMA in Indore demanded relentless discipline&mdash;long days of problem sets, mock tests, and constant revision.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. 2024 -->
+        <div class="relative">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 h-3 w-3 rounded-full bg-slateBg border-2 border-indigo-400"></span>
+          <div class="dev-card rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center gap-2.5 mb-2">
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded-md bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">2024</span>
+              <h3 class="font-bold text-lg text-white">Cracked NIMCET 2024 (AIR 678) &amp; BCA Graduation</h3>
+            </div>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Graduated with a BCA (7.00 CGPA) and cracked NIMCET 2024 with All India Rank 678, earning admission to NIT Patna for MCA (AI &amp; IoT).
+            </p>
+            <div class="story-drawer">
+              <div>
+                <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 border-l-2 border-l-amber-400">
+                  <div class="font-mono text-[11px] uppercase tracking-wider text-amber-400 mb-1">Behind the Scenes</div>
+                  <p class="text-sm text-slate-300 leading-relaxed">
+                    Two years of juggling JMA coaching and college paid off in full when the NIMCET 2024 results dropped&mdash;securing AIR 678 and booking my ticket to NIT Patna.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Aug 2024 – May 2025 (MCA Year 1) -->
+        <div class="relative">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 h-3 w-3 rounded-full bg-slateBg border-2 border-cyan-400"></span>
+          <div class="dev-card rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center gap-2.5 mb-2">
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded-md bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">Aug 2024 &ndash; May 2025 (MCA Year 1)</span>
+              <h3 class="font-bold text-lg text-white">NIT Patna Debut &amp; Core CS Foundations</h3>
+            </div>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Joined NIT Patna for MCA (AI &amp; IoT), joined the Coding Club, participated in HackSlash 2025, and built consistent DSA habits on LeetCode.
+            </p>
+            <div class="story-drawer">
+              <div>
+                <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 border-l-2 border-l-amber-400">
+                  <div class="font-mono text-[11px] uppercase tracking-wider text-amber-400 mb-1">Behind the Scenes</div>
+                  <p class="text-sm text-slate-300 leading-relaxed">
+                    Adjusting to NIT Patna's pace, hostel life, and core subjects like DSA, DBMS, OS, and Computer Networks while building a steady coding routine from scratch.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Sep – Nov 2025 (MCA Sem 3) -->
+        <div class="relative">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 h-3 w-3 rounded-full bg-slateBg border-2 border-indigo-400"></span>
+          <div class="dev-card rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center gap-2.5 mb-2">
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded-md bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">Sep &ndash; Nov 2025 (MCA Sem 3)</span>
+              <h3 class="font-bold text-lg text-white">Full-Stack Engineering &amp; QUNA Launch</h3>
+            </div>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Designed, built, and deployed QUNA&mdash;a full-stack Q&amp;A platform with React.js, FastAPI, MySQL, and JWT auth across Vercel, Render, and Aiven.
+            </p>
+            <div class="story-drawer">
+              <div>
+                <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 border-l-2 border-l-amber-400">
+                  <div class="font-mono text-[11px] uppercase tracking-wider text-amber-400 mb-1">Behind the Scenes</div>
+                  <p class="text-sm text-slate-300 leading-relaxed">
+                    Shipping a full three-service cloud architecture end-to-end and iterating on peer feedback turned theoretical web concepts into real production instincts.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Feb – May 2026 (MCA Sem 4) -->
+        <div class="relative">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 h-3 w-3 rounded-full bg-slateBg border-2 border-cyan-400"></span>
+          <div class="dev-card rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center gap-2.5 mb-2">
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded-md bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">Feb &ndash; May 2026 (MCA Sem 4)</span>
+              <h3 class="font-bold text-lg text-white">NLP, Deep Learning &amp; Academic Surge</h3>
+            </div>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Built the Tweet Sentiment Analysis stacked Bi-LSTM model served via FastAPI on a 27K-tweet corpus, earning A grades in NLP and Data Visualization (7.81 SGPA).
+            </p>
+            <div class="story-drawer">
+              <div>
+                <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 border-l-2 border-l-amber-400">
+                  <div class="font-mono text-[11px] uppercase tracking-wider text-amber-400 mb-1">Behind the Scenes</div>
+                  <p class="text-sm text-slate-300 leading-relaxed">
+                    Semester 4 clicked hard&mdash;jumping to a 7.81 SGPA with A grades in NLP and Data Visualization while learning how to diagnose class imbalance and overfitting in real neural networks.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Aug 2026 – Present (MCA Sem 5 & Beyond) -->
+        <div class="relative">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 h-3 w-3 rounded-full bg-cyan-400 ring-4 ring-cyan-400/20"></span>
+          <div class="dev-card rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center gap-2.5 mb-2">
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Aug 2026 &ndash; Present (MCA Sem 5 &amp; Beyond)</span>
+              <h3 class="font-bold text-lg text-white">Computer Vision, Research &amp; Next Chapter</h3>
+            </div>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Engineered the Ancient Maithili Handwritten Character Recognition OCR pipeline (CNN autoencoder + Attention-GRU + ONNX), earned NPTEL Elite certifications in LLMs and Software Testing, competed in the Amazon ML Challenge, and am open to AI/ML, Data Science &amp; Software roles.
+            </p>
+            <div class="story-drawer">
+              <div>
+                <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 border-l-2 border-l-cyan-400">
+                  <div class="font-mono text-[11px] uppercase tracking-wider text-cyan-400 mb-1">Behind the Scenes</div>
+                  <p class="text-sm text-slate-300 leading-relaxed">
+                    Working with ~8.8K degraded manuscript images without expert labels pushed me to think like an applied ML engineer&mdash;combining semi-supervised learning, deep error analysis, and ONNX export while targeting impactful tech roles.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       8. COMPACT FOOTER
+  ===================================================================== -->
+  <footer class="relative z-10 border-t border-slate-800/80 mt-10">
+    <div class="max-w-5xl mx-auto px-5 sm:px-6 py-7 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="text-xs font-mono text-slate-500">
+        &copy; 2026 Siddhi Tiwari &bull; Built for GitHub Pages
+      </p>
+      <a id="footer-email-link" href="mailto:siddhitiwari0802@gmail.com" class="text-xs font-mono text-slate-400 hover:text-cyan-400 transition-colors">
+        siddhitiwari0802@gmail.com
+      </a>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       PASSWORD MODAL FOR "UNFILTERED STORY" MODE
+  ===================================================================== -->
+  <div id="passcode-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="modal-card" class="w-full max-w-sm rounded-2xl bg-slate-900 border border-slate-800 p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="modal-title" class="font-bold text-lg text-white flex items-center gap-2">
+          <span>🔒</span>
+          <span>Unlock Unfiltered Story</span>
+        </h3>
+        <button id="close-modal-btn" type="button" aria-label="Close modal" class="text-slate-400 hover:text-white p-1 rounded-lg transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-400 leading-relaxed mb-4">
+        Enter the passcode to reveal the behind-the-scenes personal notes for each timeline milestone.
+      </p>
+
+      <form id="passcode-form" class="space-y-3">
+        <div>
+          <input id="passcode-input"
+                 type="password"
+                 autocomplete="off"
+                 placeholder="Enter passcode..."
+                 class="w-full px-3.5 py-2.5 rounded-xl bg-slateBg border border-slate-700 text-sm font-mono text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors" />
+          <p id="passcode-error" class="hidden mt-1.5 text-xs font-mono text-rose-400">
+            Incorrect passcode. Please try again.
+          </p>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button id="cancel-modal-btn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition-colors">
+            Cancel
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-lg text-xs font-semibold bg-indigo-500 text-white hover:bg-indigo-400 transition-colors">
+            Unlock
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       TOAST NOTIFICATION
+  ===================================================================== -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-4 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 border border-cyan-500/40 text-xs font-mono text-cyan-300 shadow-xl">
+      <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+      </svg>
+      <span id="toast-message">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       10. CENTRALIZED CONFIGURATION & INTERACTIVITY
+  ===================================================================== -->
+  <script>
+    /**
+     * =====================================================================
+     * PORTFOLIO_CONFIG — Update any URLs, email, or passcode here
+     * =====================================================================
+     */
+    const PORTFOLIO_CONFIG = {
+      STORY_PASSCODE: 'siddhi2027',
+      EMAIL: 'siddhitiwari0802@gmail.com',
+      LINKEDIN_URL: 'https://www.linkedin.com/in/siddhi-tiwari-22485340a',
+      GITHUB_URL: 'https://github.com/siddhitiwari0802',
+      LEETCODE_URL: 'https://leetcode.com/u/siddhi0802/',
+      MAITHILI_GITHUB_URL: 'https://github.com/siddhitiwari0802/Maithili_Ocr',
+      SENTIMENT_GITHUB_URL: 'https://github.com/siddhitiwari0802/Tweet_Sentiment_Analyser',
+      QUNA_GITHUB_URL: 'https://github.com/siddhitiwari0802/QUNA',
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // -------------------------------------------------------------------
+      // 1. Hydrate Links from PORTFOLIO_CONFIG
+      // -------------------------------------------------------------------
+      const linkMap = {
+        'link-linkedin': PORTFOLIO_CONFIG.LINKEDIN_URL,
+        'link-github': PORTFOLIO_CONFIG.GITHUB_URL,
+        'link-leetcode': PORTFOLIO_CONFIG.LEETCODE_URL,
+        'link-email': 'mailto:' + PORTFOLIO_CONFIG.EMAIL,
+        'footer-email-link': 'mailto:' + PORTFOLIO_CONFIG.EMAIL,
+        'link-maithili-github': PORTFOLIO_CONFIG.MAITHILI_GITHUB_URL,
+        'link-sentiment-github': PORTFOLIO_CONFIG.SENTIMENT_GITHUB_URL,
+        'link-quna-github': PORTFOLIO_CONFIG.QUNA_GITHUB_URL,
+      };
+// ... existing code ... -->
